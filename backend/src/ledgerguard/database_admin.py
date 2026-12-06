@@ -32,11 +32,7 @@ def provision_runtime_role(
     database = sql.Identifier(url.database)
     with (
         psycopg.connect(
-            dbname=url.database,
-            host=url.host or "localhost",
-            port=url.port or 5432,
-            user=url.username or "",
-            password=url.password or "",
+            url.set(drivername="postgresql").render_as_string(hide_password=False),
             connect_timeout=5,
             autocommit=True,
         ) as connection,

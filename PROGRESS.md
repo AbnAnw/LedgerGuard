@@ -2,7 +2,7 @@
 
 ## Current roadmap day
 
-**Day 18 — Evidence-grounded AI explanation: Complete**
+**Day 19 — Deployment preparation: Complete**
 
 ## Completed days
 
@@ -27,6 +27,11 @@
 - **Day 18 (2026-12-06):** Added cited alert explanations, explicit abstention
   for unsupported evidence, and an optional provider interface with
   deterministic fallback. Verified the analyst workflow against synthetic data.
+
+- **Day 19 (2026-12-06):** Prepared production API, frontend and migration
+  images, a Celery worker entry point, and a Cloud Run deployment runbook.
+  Added a production-image smoke gate to GitHub Actions. Hosted rollout
+  requires credentials, authorization, infrastructure and staging verification.
 
 ## Current architecture
 
@@ -178,6 +183,23 @@ npm run test:e2e
 ```
 
 ## Test and coverage results
+
+### Day 19 verification
+
+- Production smoke passed for all three image targets. Disposable PostgreSQL
+  migrated to `20261016_0009` twice with the expected runtime audit grants.
+  The API honoured the supplied port and failed closed with Redis unavailable.
+  The frontend served static assets and its production bundle used the same
+  origin. The Celery entry point loaded; live delivery is tested separately
+  by the local Compose integration gate.
+- Backend: 216 tests passed and 11 integration tests were selected for the
+  separate live run. Statement coverage was 76%. Ruff, mypy and offline
+  migration rendering passed. Frontend: 23 tests passed, with ESLint,
+  TypeScript and the Vite production build passing.
+- Dependency checks reported zero npm findings and zero known findings in
+  packages pip-audit could audit. The repository secret scan passed.
+- Rebuilt development Compose stack: 11 live integration tests and all
+  three Playwright role journeys passed, including the Day 18 citations flow.
 
 ### Day 18 verification
 
@@ -428,20 +450,20 @@ explicitly to keep the Python version aligned with the backend image.
 
 ## Blockers
 
-None for Day 18. The credential-free renderer and provider interface are
-verified using synthetic fixtures and test doubles. A live model adapter is
-outside this verified baseline.
+No blocker for Day 19 preparation. Hosted verification requires an authorized
+GCP project, credentials, a private VPC, managed dependency instances, an
+approved HTTPS access path, and hosted test identities. No cloud resources
+were created or changed.
 
 ## Notion synchronization
 
-Day 18 Notion handoff is pending user approval under the project working
-agreement.
+Day 18 and 19 Notion handoffs are pending user approval under the project
+working agreement.
 
 ## Next day's objective
 
-Day 19 prepares production containers, a repeatable deployment, migrations,
-smoke checks, backups, monitoring and rollback guidance. Live Cloud Run
-deployment requires credentials and explicit authorization.
+Day 20 packages diagrams, verified performance and test evidence, safe demo
+materials, a short demo script, and truthful portfolio resume bullets.
 
 ## Latest commit hash
 

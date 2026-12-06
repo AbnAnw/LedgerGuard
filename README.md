@@ -62,4 +62,4 @@ The [maintenance baseline](https://github.com/AbnAnw/LedgerGuard/actions/runs/47
 - [Analyst dashboard](docs/ui/ANALYST_DASHBOARD.md) and [reporting and CSV exports](docs/architecture/REPORTING_AND_EXPORT.md)
 - [Roadmap and completion criteria](PROJECT_PLAN.md) and [known issues](PROGRESS.md#known-issues)
 
-**Scope.** The verified baseline runs locally with synthetic data. Settlements are supplied by the demo seeder. Alert explanations run locally with the deterministic renderer. The roadmap tracks deployment preparation and the portfolio release. Cloud Run is the intended deployment target. No open-source licence has been selected.
+**Scope.** The verified baseline runs locally with synthetic data. Settlements are supplied by the demo seeder, and alert explanations use the deterministic renderer. The [deployment runbook](docs/operations/DEPLOYMENT.md) covers production images, migrations, smoke checks, and the proposed Cloud Run setup. Hosted verification requires an authorized GCP environment. No open-source licence has been selected.

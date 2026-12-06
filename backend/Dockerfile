@@ -24,4 +24,10 @@ COPY tests ./tests
 USER ledgerguard
 
 FROM base AS production
-CMD ["uvicorn", "ledgerguard.main:app", "--host", "0.0.0.0", "--port", "8000"]
+EXPOSE 8080
+CMD ["sh", "-c", "exec uvicorn ledgerguard.main:app --host 0.0.0.0 --port \"${PORT:-8080}\" --no-proxy-headers"]
+
+FROM base AS migration
+COPY alembic.ini ./
+COPY migrations ./migrations
+CMD ["sh", "-c", "alembic upgrade head && exec ledgerguard-provision-runtime"]

@@ -11,8 +11,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import make_url
 
 
-class Settings(BaseSettings):
-    """Environment-backed settings shared by the API and worker."""
+class DatabaseSettings(BaseSettings):
+    """Database configuration shared with the isolated migration job."""
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -21,6 +21,21 @@ class Settings(BaseSettings):
         case_sensitive=False,
     )
 
+    database_url: str = (
+        "postgresql+psycopg://ledgerguard:ledgerguard-local-only@localhost:5432/ledgerguard"
+    )
+
+    @field_validator("database_url")
+    @classmethod
+    def validate_database_url(cls, value: str) -> str:
+        if make_url(value).get_backend_name() != "postgresql":
+            raise ValueError("DATABASE_URL must use PostgreSQL")
+        return value
+
+
+class Settings(DatabaseSettings):
+    """Environment-backed settings shared by the API and worker."""
+
     app_env: Literal["development", "test", "production"] = "development"
     app_name: str = "LedgerGuard"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
@@ -28,9 +43,6 @@ class Settings(BaseSettings):
     otel_structured_log_exporter: bool = True
     api_host: str = "0.0.0.0"
     api_port: int = Field(default=8000, ge=1, le=65535)
-    database_url: str = (
-        "postgresql+psycopg://ledgerguard:ledgerguard-local-only@localhost:5432/ledgerguard"
-    )
     redis_url: str = "redis://localhost:6379/0"
     celery_broker_url: str = "redis://localhost:6379/0"
     celery_result_backend: str = "redis://localhost:6379/1"
@@ -54,14 +66,6 @@ class Settings(BaseSettings):
     allowed_hosts: list[str] = Field(
         default_factory=lambda: ["localhost", "127.0.0.1", "testserver", "api"]
     )
-
-    @field_validator("database_url")
-    @classmethod
-    def validate_database_url(cls, value: str) -> str:
-        url = make_url(value)
-        if url.get_backend_name() != "postgresql":
-            raise ValueError("DATABASE_URL must use PostgreSQL")
-        return value
 
     @field_validator("redis_url", "celery_broker_url", "celery_result_backend")
     @classmethod

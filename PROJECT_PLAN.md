@@ -30,7 +30,7 @@ Only one roadmap day advances per user command of `Next`. Day statuses are updat
 | Day 16 | Security and privacy review | **Complete** |
 | Day 17 | Performance and resilience | **Complete** |
 | Day 18 | Evidence-grounded AI explanation | **Complete** |
-| Day 19 | Deployment preparation | **Not started** |
+| Day 19 | Deployment preparation | **Complete** |
 | Day 20 | Portfolio package | **Not started** |
 | Day 21 | Release and retrospective | **Not started** |
 
@@ -243,7 +243,7 @@ candidate builder whose output is checked against the exhaustive reference algor
 
 ### Day 19 — Deployment preparation
 
-**Status: Not started**
+**Status: Complete**
 
 - Prepare production containers and isolated infrastructure documentation/configuration.
 - Document migrations, HTTPS assumptions, managed PostgreSQL, queue service, monitoring, backups, and secret injection.

@@ -10,7 +10,7 @@ CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
 
 FROM dependencies AS build
 COPY . .
-RUN npm run build
+RUN VITE_API_BASE_URL="" npm run build
 
 FROM nginx:1.27.3-alpine AS production
 COPY --from=build /app/dist /usr/share/nginx/html

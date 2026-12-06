@@ -1,0 +1,10 @@
+# Copy outside Git and replace the example origin and host with the approved
+# HTTPS load-balancer hostname. Use this for API and worker, not migrations.
+APP_ENV: "production"
+SYNTHETIC_DATA_ONLY: "true"
+RATE_LIMIT_ENABLED: "true"
+ALLOWED_HOSTS: '["ledgerguard.example"]'
+CORS_ORIGINS: '["https://ledgerguard.example"]'
+
+# Inject DATABASE_URL, AUTH_SECRET_KEY, DEMO_USER_PASSWORD, REDIS_URL,
+# CELERY_BROKER_URL and CELERY_RESULT_BACKEND with pinned Secret Manager versions.

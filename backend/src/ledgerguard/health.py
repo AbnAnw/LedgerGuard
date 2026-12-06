@@ -44,7 +44,9 @@ def probe_dependencies() -> ReadinessState:
     client: Redis | None = None
     redis_started = perf_counter()
     try:
-        client = Redis.from_url(get_settings().redis_url, socket_connect_timeout=1)
+        client = Redis.from_url(
+            get_settings().redis_url, socket_connect_timeout=1, socket_timeout=1
+        )
         client.ping()
     except Exception:
         pass
