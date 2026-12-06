@@ -1,4 +1,4 @@
-FROM node:22.13.1-alpine AS dependencies
+FROM node:26.13.1-alpine AS dependencies
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
