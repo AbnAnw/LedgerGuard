@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   security-scans:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -45,7 +45,7 @@ jobs:
         run: ./scripts/scan-secrets.ps1
 
   backend-quality:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: backend
@@ -69,7 +69,7 @@ jobs:
           path: backend/coverage.xml
 
   frontend-quality:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: frontend
@@ -87,7 +87,7 @@ jobs:
       - run: npm run build
 
   integration-and-browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [security-scans, backend-quality, frontend-quality]
     env:
       COMPOSE_PROJECT_NAME: ledgerguard-ci
