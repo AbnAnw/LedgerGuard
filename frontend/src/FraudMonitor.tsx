@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 
 import {
   ApiError,
+  fetchAlertExplanation,
   fetchFraudMonitor,
   runFraudEvaluation,
   type AuthUser,
+  type AlertExplanation,
   type FraudAlert,
   type FraudRule,
 } from "./api";
@@ -13,6 +15,51 @@ type MonitorState =
   | { kind: "loading" }
   | { kind: "ready"; rules: FraudRule[]; alerts: FraudAlert[]; message?: string }
   | { kind: "error"; message: string };
+
+function ExplainAlert({ token, id }: { token: string; id: string }) {
+  const [state, setState] = useState<"idle" | "loading" | "error" | AlertExplanation>("idle");
+
+  async function explain() {
+    setState("loading");
+    try {
+      setState(await fetchAlertExplanation(token, id));
+    } catch {
+      setState("error");
+    }
+  }
+
+  return (
+    <div>
+      <button className="text-button" disabled={state === "loading"} onClick={() => void explain()} type="button">
+        Explain alert
+      </button>
+      {state === "loading" ? <p role="status">Loading explanation…</p> : null}
+      {state === "error" ? <p role="alert">Explanation unavailable. Try again.</p> : null}
+      {typeof state === "object" && state.status === "abstained" ? <p role="status">{state.reason}</p> : null}
+      {typeof state === "object" && state.status === "explained" ? (
+        <div aria-live="polite">
+          {state.statements.map((statement) => (
+            <div key={statement.id}>
+              <p>{statement.text}</p>
+              <details>
+                <summary>Source fields</summary>
+                <ul>
+                  {statement.citations.map((citation) => (
+                    <li key={`${citation.record_id}:${citation.field}`}>
+                      {citation.record} <code>{citation.record_id}</code> · <code>{citation.field}</code> = {citation.value}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </div>
+          ))}
+          {state.reconciliation === "missing" ? <p>No eligible reconciliation evidence.</p> : null}
+          {state.reconciliation === "ambiguous" ? <p>Multiple reconciliation results share the latest cutoff.</p> : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}
 
 export function FraudMonitor({ token, user }: { token: string; user: AuthUser }) {
   const [state, setState] = useState<MonitorState>({ kind: "loading" });
@@ -113,7 +160,12 @@ export function FraudMonitor({ token, user }: { token: string; user: AuthUser })
                       <td>{alert.source_record_id}</td>
                       <td>{alert.score}</td>
                       <td>{alert.reason_code}</td>
-                      <td><code>{alert.evidence_sha256.slice(0, 12)}</code></td>
+                      <td>
+                        <code>{alert.evidence_sha256.slice(0, 12)}</code>
+                        {user.permissions.includes("alerts:read") && user.permissions.includes("reconciliation:read") ? (
+                          <ExplainAlert key={token} token={token} id={alert.id} />
+                        ) : null}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

@@ -29,7 +29,7 @@ Only one roadmap day advances per user command of `Next`. Day statuses are updat
 | Day 15 | Observability | **Complete** |
 | Day 16 | Security and privacy review | **Complete** |
 | Day 17 | Performance and resilience | **Complete** |
-| Day 18 | Evidence-grounded AI explanation | **Not started** |
+| Day 18 | Evidence-grounded AI explanation | **Complete** |
 | Day 19 | Deployment preparation | **Not started** |
 | Day 20 | Portfolio package | **Not started** |
 | Day 21 | Release and retrospective | **Not started** |
@@ -231,7 +231,7 @@ candidate builder whose output is checked against the exhaustive reference algor
 
 ### Day 18 — Evidence-grounded AI explanation
 
-**Status: Not started**
+**Status: Complete**
 
 - Add an optional provider interface for analyst explanations of flagged transactions.
 - Generate only from stored transaction, rule, and reconciliation evidence, citing exact fields and rules.

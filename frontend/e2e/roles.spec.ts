@@ -45,6 +45,11 @@ test("operations analyst can investigate but cannot administer or audit", async 
   await expect(page.getByRole("button", { name: "Run reconciliation" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Evaluate synthetic account" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Reconstruct every material decision." })).toHaveCount(0);
+  await page.getByRole("button", { name: "Evaluate synthetic account" }).click();
+  await page.getByRole("button", { name: "Explain alert" }).first().click();
+  await expect(page.getByText(/The evaluated transaction amount was/)).toBeVisible();
+  await page.getByText("Source fields", { exact: true }).first().click();
+  await expect(page.getByText("evidence.subject.amount", { exact: true })).toBeVisible();
 });
 
 test("auditor has evidence access without write controls", async ({ page }) => {

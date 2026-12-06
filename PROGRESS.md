@@ -2,7 +2,7 @@
 
 ## Current roadmap day
 
-**Day 17 — Performance and resilience: Complete**
+**Day 18 — Evidence-grounded AI explanation: Complete**
 
 ## Completed days
 
@@ -24,7 +24,16 @@
 - **Day 16 (2026-10-21):** Published an asset- and trust-boundary threat model with owned residual risks and retention assumptions; added Redis-backed API/login rate limits, request and upload bounds, host validation, secure response headers, production configuration fail-closed checks, synthetic-source enforcement, wider log redaction, automated dependency and secret scanning, and a migration-only database owner that provisions a restricted runtime role with append-only audit privileges.
 - **Day 17 (2026-10-25):** Added a deterministic 10,000-transaction workload and benchmark harness; measured API, worker, and reconciliation performance under recorded local conditions; replaced the 80-million-pair reconciliation candidate scan with a correctness-checked reference/currency index; exercised worker restart, duplicate delivery, atomic rollback, and database reconnection; and published reproducible results and limitations.
 
+- **Day 18 (2026-12-06):** Added cited alert explanations, explicit abstention
+  for unsupported evidence, and an optional provider interface with
+  deterministic fallback. Verified the analyst workflow against synthetic data.
+
 ## Current architecture
+
+Day 18 adds an audited alert-explanation read endpoint and a Fraud monitor
+control. The renderer uses persisted alert snapshots and completed
+reconciliation evidence. An optional provider can order supported statements.
+Application code controls wording and citations. No schema change is required.
 
 LedgerGuard is a modular monolith with a React/TypeScript interface, FastAPI API, PostgreSQL system of record, and Redis/Celery worker. Docker Compose defines an eight-service local topology: a one-shot migration/privilege-provisioning job, the application services, and loopback-bound Prometheus and Grafana. The owner credential exists only in the migration job; API and worker use a non-owner runtime role that cannot create schema objects and cannot update, delete, or truncate audit history. SQLAlchemy implements the domain model; nine Alembic revisions provide 22 application tables, revocable authentication sessions, structured evidence, durable jobs, reinforcing constraints, immutable active rule configuration, and an append-only audit trigger. FastAPI validates request envelopes and independently enforces role permissions, explicit host/origin policy, body limits, synthetic-source requirements, Redis-backed fixed-window rate limits, secure headers, and production configuration invariants. Redis transports job identifiers and rate-limit counters while PostgreSQL remains authoritative for durable state. Reconciliation constructs deterministic candidate graphs from a local reference/currency index, retaining the original time predicate and evidence model without the prior Cartesian scan. A versioned 10,000-transaction synthetic generator, algorithm benchmark, and live recovery harness provide repeatable local measurements. API and worker telemetry retains UUID correlation, W3C trace continuity, bounded metrics, and recursively redacted structured logs. Prometheus and Grafana provide the local operations view. The interface preserves money as strings, labels UTC, hides controls by permission, and provides explicit state handling. A four-job GitHub Actions pipeline adds dependency and secret scanning ahead of the isolated Compose integration/browser gate. Cloud-specific deployment concerns remain isolated.
 
@@ -169,6 +178,20 @@ npm run test:e2e
 ```
 
 ## Test and coverage results
+
+### Day 18 verification
+
+- Backend: 216 passed, 11 integration cases run separately, 76% overall
+  statement coverage and 92% in the explanation module. Ruff formatting and
+  linting, mypy and offline Alembic rendering passed. The existing Starlette
+  test-client deprecation warning remains.
+- Frontend: 23 tests passed across seven files. ESLint, TypeScript and Vite
+  production build passed.
+- A fresh Docker Compose stack migrated and seeded successfully. All 11 live
+  integration cases and all three Playwright journeys passed, including the
+  analyst opening an explanation and checking the exact source field.
+- npm audit reported zero vulnerabilities. pip-audit reported zero known
+  vulnerabilities in the packages it could audit.
 
 ### Pre-Day 18 maintenance
 
@@ -405,15 +428,20 @@ explicitly to keep the Python version aligned with the backend image.
 
 ## Blockers
 
-None for Day 17. Algorithm, ingestion, PostgreSQL, Redis, Celery, worker restart, duplicate delivery, atomic rollback, and database reconnection verification completed using synthetic data. No hosted performance environment or production SLO was available or claimed.
+None for Day 18. The credential-free renderer and provider interface are
+verified using synthetic fixtures and test doubles. A live model adapter is
+outside this verified baseline.
 
 ## Notion synchronization
 
-Day 17 Notion synchronization remains explicitly pending. The user has not directly authorized exporting this day's project, performance, resilience, test, and commit details to a specific Notion destination; this repository record remains authoritative.
+Day 18 Notion handoff is pending user approval under the project working
+agreement.
 
 ## Next day's objective
 
-Day 18 will add an optional evidence-grounded analyst explanation provider, cite exact stored transaction/rule/reconciliation fields, retain a deterministic fallback, abstain on unsupported evidence, and validate answerable, ambiguous, and unsupported evaluation fixtures without requiring a paid credential.
+Day 19 prepares production containers, a repeatable deployment, migrations,
+smoke checks, backups, monitoring and rollback guidance. Live Cloud Run
+deployment requires credentials and explicit authorization.
 
 ## Latest commit hash
 

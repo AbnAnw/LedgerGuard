@@ -299,6 +299,27 @@ export interface FraudEvaluation {
   alerts: FraudAlert[];
 }
 
+export interface AlertExplanation {
+  status: "explained" | "abstained";
+  reconciliation: "available" | "missing" | "ambiguous";
+  reason: string | null;
+  statements: {
+    id: string;
+    text: string;
+    citations: { record: string; record_id: string; field: string; value: string | number }[];
+  }[];
+}
+
+export async function fetchAlertExplanation(token: string, id: string): Promise<AlertExplanation> {
+  const response = await fetch(`${apiBaseUrl}/api/v1/fraud/alerts/${encodeURIComponent(id)}/explanation`, {
+    headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
+  });
+  if (!response.ok) {
+    throw new ApiError("The alert explanation could not be loaded.", response.status);
+  }
+  return (await response.json()) as AlertExplanation;
+}
+
 export async function fetchFraudMonitor(
   token: string,
   signal?: AbortSignal,

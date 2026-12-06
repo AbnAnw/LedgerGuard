@@ -36,7 +36,7 @@ Open the [local app](http://localhost:5173). For an unchanged local Compose setu
 | `admin@ledgerguard.invalid` | Inspect administrative, operations, and audit workspaces. |
 
 1. **Reconcile.** As the analyst, open the reconciliation workspace and run matching for the seeded account. Inspect the stored reason behind a discrepancy. The [demo fixture](sample-data/reconciliation-v1.json) defines the expected outcomes and matching window.
-2. **Investigate.** In Fraud alerts, select **Evaluate synthetic account**. Open an alert, inspect its rule evidence, then create a case from an unclaimed alert in the Cases workspace.
+2. **Investigate.** In Fraud alerts, select **Evaluate synthetic account**, then **Explain alert** to inspect its cited evidence. Create a case from an unclaimed alert in the Cases workspace.
 3. **Review.** Sign in as the auditor to reconstruct decisions in Audit history and inspect the reconciliation and case reports.
 
 To try ingestion separately, submit the [JSON or CSV fixtures](sample-data/README.md) through the [local API docs](http://localhost:8000/docs) using the [ingestion contract](docs/api/TRANSACTION_INGESTION_V1.md). Stop the stack with `docker compose down` to keep the local data volumes.
@@ -48,6 +48,7 @@ To try ingestion separately, submit the [JSON or CSV fixtures](sample-data/READM
 | **Decimal-safe money and UTC timestamps** across API, storage, and display | [Money decision](docs/decisions/0001-decimal-money.md) · [Domain model](docs/architecture/DATA_MODEL.md) |
 | **Retry-safe ingestion and durable background jobs** with PostgreSQL as the job record and Redis as transport | [Idempotency contract](docs/api/IDEMPOTENCY_AND_DATA_QUALITY.md) · [Worker design](docs/architecture/BACKGROUND_PROCESSING.md) |
 | **Explainable reconciliation and fraud rules** with stored matching reasons, rule versions, and inputs | [Reconciliation contract](docs/api/RECONCILIATION_V1.md) · [Fraud rules](docs/architecture/FRAUD_RULE_ENGINE.md) |
+| **Grounded analyst explanations** with exact citations, deterministic fallback, and explicit abstention | [Explanation contract](docs/architecture/ALERT_EXPLANATIONS.md) |
 | **Role boundaries and traceable investigations** with API-enforced permissions and append-only audit history | [Security review](docs/security/SECURITY_AND_PRIVACY.md) · [Case workflow](docs/architecture/CASE_MANAGEMENT.md) · [Audit design](docs/architecture/AUDIT_LOGGING.md) |
 | **Operational visibility** through correlated logs, OpenTelemetry traces, Prometheus metrics, and Grafana | [Observability design](docs/architecture/OBSERVABILITY.md) · [Architecture overview](docs/architecture/OVERVIEW.md) |
 
@@ -61,4 +62,4 @@ The [maintenance baseline](https://github.com/AbnAnw/LedgerGuard/actions/runs/47
 - [Analyst dashboard](docs/ui/ANALYST_DASHBOARD.md) and [reporting and CSV exports](docs/architecture/REPORTING_AND_EXPORT.md)
 - [Roadmap and completion criteria](PROJECT_PLAN.md) and [known issues](PROGRESS.md#known-issues)
 
-**Scope.** The verified baseline runs locally with synthetic data. Settlements are supplied by the demo seeder. The roadmap tracks evidence-grounded explanations, deployment preparation, and the portfolio release. Cloud Run is the intended deployment target. No open-source licence has been selected.
+**Scope.** The verified baseline runs locally with synthetic data. Settlements are supplied by the demo seeder. Alert explanations run locally with the deterministic renderer. The roadmap tracks deployment preparation and the portfolio release. Cloud Run is the intended deployment target. No open-source licence has been selected.

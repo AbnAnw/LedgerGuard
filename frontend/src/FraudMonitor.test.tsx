@@ -62,4 +62,34 @@ describe("FraudMonitor", () => {
     expect(await screen.findByText("2 new alerts; 1 existing alert.")).toBeVisible();
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(5));
   });
+
+  it.each(["explained", "abstained"] as const)("renders %s explanation on demand", async (status) => {
+    const explanation = {
+      status,
+      reconciliation: "missing",
+      reason: "Stored alert evidence is insufficient.",
+      statements: [{ id: "rule", text: "Stored rule triggered.", citations: [
+        { record: "alert", record_id: "alert-1", field: "evidence.rule.version_number", value: 2 },
+      ] }],
+    };
+    vi.stubGlobal("fetch", vi.fn().mockImplementation((url: string) => {
+      if (url.endsWith("/explanation")) return response(explanation);
+      if (url.endsWith("/rules")) return response([]);
+      return response([{
+        id: "alert-1", severity: "high", rule_code: "amount", rule_version_number: 2,
+        source_record_id: "SYNTHETIC", score: "50", reason_code: "THRESHOLD",
+        evidence_sha256: "test", status: "open",
+      }]);
+    }));
+    render(<FraudMonitor token="token" user={{ ...analyst, permissions: [...analyst.permissions, "reconciliation:read"] }} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Explain alert" }));
+    if (status === "explained") {
+      expect(await screen.findByText("Stored rule triggered.")).toBeVisible();
+      expect(screen.getByText("evidence.rule.version_number")).toBeInTheDocument();
+      expect(screen.getByText("No eligible reconciliation evidence.")).toBeVisible();
+    } else {
+      expect(await screen.findByText(explanation.reason)).toBeVisible();
+      expect(screen.queryByText("Stored rule triggered.")).not.toBeInTheDocument();
+    }
+  });
 });
