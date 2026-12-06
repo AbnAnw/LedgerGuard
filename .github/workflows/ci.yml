@@ -107,7 +107,7 @@ jobs:
           docker compose exec -T api ledgerguard-seed-reconciliation
           docker compose exec -T api ledgerguard-seed-fraud
       - name: Run PostgreSQL Redis and worker integration tests
-        run: docker compose exec -T -e LEDGERGUARD_RUN_INTEGRATION=1 api pytest -q -p no:cacheprovider tests/test_background_integration.py
+        run: docker compose exec -T -e LEDGERGUARD_RUN_INTEGRATION=1 api pytest -q -p no:cacheprovider -m integration
       - name: Install browser test dependencies
         working-directory: frontend
         run: |

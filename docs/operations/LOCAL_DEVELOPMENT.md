@@ -148,7 +148,7 @@ docker run --rm --network ledgerguard_default `
   -e REDIS_URL=redis://redis:6379/0 `
   -e CELERY_BROKER_URL=redis://redis:6379/0 `
   -v "${PWD}/backend:/app" -w /app ledgerguard-api `
-  pytest -q -p no:cacheprovider tests/test_background_integration.py
+  pytest -q -p no:cacheprovider -m integration
 ```
 
 Use `.env` values instead of the displayed local-only placeholders when you customise Compose.

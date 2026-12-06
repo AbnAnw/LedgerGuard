@@ -53,7 +53,7 @@ def probe_dependencies() -> ReadinessState:
     finally:
         dependencies["redis"]["latency_ms"] = round((perf_counter() - redis_started) * 1000, 3)
         if client is not None:
-            client.close()  # type: ignore[no-untyped-call]
+            client.close()
 
     ready = all(state["status"] == "up" for state in dependencies.values())
     return {"status": "ready" if ready else "not_ready", "dependencies": dependencies}

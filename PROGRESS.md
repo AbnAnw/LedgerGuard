@@ -170,6 +170,25 @@ npm run test:e2e
 
 ## Test and coverage results
 
+### Pre-Day 18 maintenance
+
+The fresh-build audit found a broker compatibility failure, Python and npm
+dependency advisories, and a Docker Dependabot job targeting the wrong directory.
+The repair gate requires a clean dependency resolution, successful dependency
+audits, a healthy worker, all real-service tests (including broker round-trip
+and resilience), and the three browser role journeys. Day 18 remains queued.
+
+The December 6 maintenance pass pinned Celery/Kombu/redis-py to
+5.7.0/5.7.0/6.4.0, patched OpenTelemetry and the npm lockfile, corrected Docker
+Dependabot paths, and included all marked integration tests in CI. A fresh
+Compose stack migrated and seeded successfully. All 11 live integration tests
+and three Playwright journeys passed. The isolated backend suite passed 201
+tests at 75% statement coverage, with the 11 live tests run separately. Ruff,
+mypy, all nine offline migrations, frontend lint/type/build and 21 tests,
+both production image builds, all 17 roadmap validators, and the secret
+scan passed. npm audit returned zero findings and pip-audit returned zero
+known vulnerabilities in the packages it could audit.
+
 - Day 17 pre/post algorithm measurement: the same 10,000-transaction/8,000-settlement workload produced exactly 8,000 exact and 2,000 missing outcomes. The exhaustive baseline took 10.515329 seconds (950.99 transactions/second). The indexed version's five post-warm-up samples had p50 0.778196 seconds, p95 0.829283 seconds, and p50 throughput 12,850.23 transactions/second: 13.51-fold measured throughput improvement and 92.60% p50 elapsed-time reduction on this workload and host.
 - Day 17 live workload: 20 idempotent submissions of one 2,209,010-byte, 10,000-record synthetic payload had 0 request failures, p50 2,193.137 ms, and p95 2,299.534 ms. After a worker restart, the one durable job succeeded in one attempt in 10.223361 seconds (978.15 accepted transactions/second); PostgreSQL confirmed counts `10000/10000/0/0/0`. The measured worker failure rate was 0% of one bulk job and is not an SLO.
 - Day 17 resilience integration: 11 tests passed in 6.76 seconds against real PostgreSQL, Redis, and Celery, covering database/runtime invariants, worker health/roundtrip, durable retry, duplicate delivery, and post-flush rollback. The final rebuilt-image rerun passed the same 11 tests in 8.00 seconds. The first immediate post-recreate attempt found the worker not ready; after its health check became healthy, the unchanged suite passed. One non-failing container cache-permission warning was emitted.
