@@ -2,7 +2,7 @@
 
 ## Current roadmap day
 
-**Day 20 — Portfolio package: Complete**
+**Day 21 — Release and retrospective: Complete**
 
 ## Completed days
 
@@ -37,6 +37,11 @@
   diagrams, a timed demo, three synthetic screenshots, and two résumé bullets
   linked to measured results. Added a browser walkthrough from reconciliation
   and cited alert evidence to an auditor reading an investigation note.
+
+- **Day 21 (2026-12-09):** Aligned the backend and frontend package version
+  with `1.0.0`, verified setup and the demo using a clean clone, and documented
+  release limits, lessons, and follow-up work in the
+  [retrospective](docs/operations/RETROSPECTIVE.md).
 
 ## Current architecture
 
@@ -188,6 +193,28 @@ npm run test:e2e
 ```
 
 ## Test and coverage results
+
+### Day 21 verification
+
+- Cloned `AbnAnw/LedgerGuard` into an empty folder and built the complete stack.
+  Verified the `1.0.0` candidate with a separate Compose project and ports.
+  Applied all nine migrations and ran all three synthetic seeders.
+- Backend: 216 tests passed at 76% statement coverage, with all 11 live
+  PostgreSQL, Redis and Celery tests passing separately. Ruff formatting and
+  linting, mypy and offline migration rendering passed. The existing
+  Starlette test-client deprecation warning remains.
+- All four Playwright journeys passed, including reconciliation, cited fraud
+  evidence, analyst case creation, and read-only auditor review. Frontend
+  ESLint, TypeScript, all 23 component tests, and the production build passed.
+- The production smoke check passed for the API, frontend, and migration
+  images, including repeatable migrations, runtime grants, fail-closed API
+  checks, and the worker entry point.
+- npm audit found zero vulnerabilities. pip-audit found zero known
+  vulnerabilities in the dependencies it could audit and skipped LedgerGuard
+  itself because the project package is local.
+- All 17 roadmap validators passed. The working-tree secret scan and Git
+  history review found no matching credential patterns or tracked secret
+  files. Reviewed the committed demo fixtures and captures as synthetic data.
 
 ### Day 20 verification
 
@@ -466,30 +493,30 @@ explicitly to keep the Python version aligned with the backend image.
 - The isolated Day 7 settlement facts are loaded by a production-blocked synthetic seeder. A public settlement-ingestion contract is not yet implemented and must exist before production deployment.
 - No manual rendered screenshot was captured for Day 11; interface behaviour was exercised through 17 component tests, a production build, and live API/role checks.
 - Playwright browser binaries are intentionally not part of the repository. Local journeys use the pinned downloaded Chromium by default or the documented `PLAYWRIGHT_CHROMIUM_EXECUTABLE` fallback for an installed Chrome/Chromium; the final Day 17 run used system Chrome because the system drive lacked space for another pinned browser download. CI installs pinned Chromium in its isolated runner.
-- A commit cannot embed its own final Git hash without changing that hash. This file therefore identifies the latest completed daily commit as `HEAD`; the exact short hash is reported after commit and can always be resolved with `git rev-parse --short HEAD`.
 
 ## Blockers
 
-No blocker for Day 20. Hosted verification requires an authorized
+No blocker for the local release. Hosted verification requires an authorized
 GCP project, credentials, a private VPC, managed dependency instances, an
 approved HTTPS access path, and hosted test identities. No cloud resources
 were created or changed.
 
 ## Notion synchronization
 
-Notion reflected the Day 19 handoff at the start of Day 20. The Day 20
-summary is available to add with approval under the project working agreement.
+The Notion page reflected the Day 19 handoff when checked on Day 21.
+The Day 20–21 summary is available to add with approval under the project
+working agreement.
 
 ## Next day's objective
 
-Day 21 verifies a clean clone, reruns the complete release and demonstration
-checks, records the retrospective and the next three improvements, and creates
-the local `v1.0.0` tag.
+The 21-day roadmap is complete. The three follow-up objectives are recorded in
+the [retrospective](docs/operations/RETROSPECTIVE.md#next-three-improvements).
 
 ## Latest commit hash
 
-`HEAD` — the commit containing this progress record. Resolve with:
+`v1.0.0^{commit}` — the local tag identifies the release commit containing
+this progress record. Resolve with:
 
 ```powershell
-git rev-parse --short HEAD
+git rev-parse --short 'v1.0.0^{commit}'
 ```

@@ -21,7 +21,7 @@ def test_liveness_returns_version_and_utc_timestamp(client: TestClient) -> None:
     payload = response.json()
     assert payload["status"] == "alive"
     assert payload["service"] == "LedgerGuard"
-    assert payload["version"] == "0.1.0"
+    assert payload["version"] == "1.0.0"
     assert payload["checked_at"].endswith(("Z", "+00:00"))
 
 

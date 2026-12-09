@@ -4,7 +4,7 @@
 
 LedgerGuard is a transaction reconciliation and fraud-monitoring platform built with React, FastAPI, PostgreSQL, Redis, and Celery. The local demo uses synthetic data and gives administrators, operations analysts, and auditors distinct access to workflows and evidence.
 
-[Run the demo](#run-the-demo) · [Engineering evidence](#engineering-evidence) · [Roadmap](PROJECT_PLAN.md) · [CI](https://github.com/AbnAnw/LedgerGuard/actions/workflows/ci.yml)
+[Run the demo](#run-the-demo) · [Engineering evidence](#engineering-evidence) · [Roadmap](PROJECT_PLAN.md) · [Retrospective](docs/operations/RETROSPECTIVE.md) · [CI](https://github.com/AbnAnw/LedgerGuard/actions/workflows/ci.yml)
 
 [Portfolio package](docs/portfolio/README.md) · [2:40 demo and screenshots](docs/portfolio/DEMO.md) · [System diagrams](docs/portfolio/DIAGRAMS.md)
 

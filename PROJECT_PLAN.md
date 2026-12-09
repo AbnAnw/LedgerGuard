@@ -32,7 +32,7 @@ Only one roadmap day advances per user command of `Next`. Day statuses are updat
 | Day 18 | Evidence-grounded AI explanation | **Complete** |
 | Day 19 | Deployment preparation | **Complete** |
 | Day 20 | Portfolio package | **Complete** |
-| Day 21 | Release and retrospective | **Not started** |
+| Day 21 | Release and retrospective | **Complete** |
 
 ## Detailed plan
 
@@ -265,7 +265,7 @@ candidate builder whose output is checked against the exhaustive reference algor
 
 ### Day 21 — Release and retrospective
 
-**Status: Not started**
+**Status: Complete**
 
 - Run complete setup and the demonstration workflow from a clean clone.
 - Run all quality checks and inspect the repository for credentials, private data, and generated secrets.
@@ -273,3 +273,5 @@ candidate builder whose output is checked against the exhaustive reference algor
 - Document known limitations, lessons learned, and the next three improvements.
 
 **Completion criterion:** the project is stable, reproducible, honest, application-ready, committed, and locally tagged.
+
+[Release verification](PROGRESS.md#day-21-verification) · [Retrospective](docs/operations/RETROSPECTIVE.md)
