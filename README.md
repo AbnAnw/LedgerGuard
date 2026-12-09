@@ -6,6 +6,8 @@ LedgerGuard is a transaction reconciliation and fraud-monitoring platform built 
 
 [Run the demo](#run-the-demo) · [Engineering evidence](#engineering-evidence) · [Roadmap](PROJECT_PLAN.md) · [CI](https://github.com/AbnAnw/LedgerGuard/actions/workflows/ci.yml)
 
+[Portfolio package](docs/portfolio/README.md) · [2:40 demo and screenshots](docs/portfolio/DEMO.md) · [System diagrams](docs/portfolio/DIAGRAMS.md)
+
 ```mermaid
 flowchart LR
     I["Synthetic CSV or JSON"] --> V["Validate and deduplicate"]

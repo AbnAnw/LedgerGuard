@@ -2,7 +2,7 @@
 
 ## Current roadmap day
 
-**Day 19 — Deployment preparation: Complete**
+**Day 20 — Portfolio package: Complete**
 
 ## Completed days
 
@@ -32,6 +32,11 @@
   images, a Celery worker entry point, and a Cloud Run deployment runbook.
   Added a production-image smoke gate to GitHub Actions. Hosted rollout
   requires credentials, authorization, infrastructure and staging verification.
+
+- **Day 20 (2026-12-09):** Published the recruiter overview, four system
+  diagrams, a timed demo, three synthetic screenshots, and two résumé bullets
+  linked to measured results. Added a browser walkthrough from reconciliation
+  and cited alert evidence to an auditor reading an investigation note.
 
 ## Current architecture
 
@@ -98,7 +103,7 @@ LedgerGuard is a modular monolith with a React/TypeScript interface, FastAPI API
 - Calculate every daily count and amount from individual facts with `Decimal`, independently repeat the calculation with PostgreSQL `COUNT`/`SUM`, and return neither JSON nor CSV if currency sets, counts, or exact totals disagree.
 - Export only fixed server-side fields. Neutralize cells whose first non-whitespace character is `=`, `+`, `-`, or `@` (and tab/line-control prefixes) before the standard CSV writer quotes them.
 - Apply a risk-based test pyramid: keep deterministic domain cases at unit level, prove PostgreSQL/Redis/Celery differences through opt-in integration tests, and reserve Playwright for assembled role journeys.
-- Keep browser selectors accessibility-oriented and role journeys independent. Run Chromium serially against the documented `http://localhost:5173` origin, retain diagnostics only on failure, and never commit browser artifacts.
+- Keep browser selectors accessibility-oriented and role journeys independent. Run Chromium serially against the documented `http://localhost:5173` origin and retain failure diagnostics outside Git. Curated synthetic screenshots for the portfolio are captured explicitly.
 - Split CI into independent locked backend/frontend jobs and a dependent isolated Compose job. Always tear down CI volumes; upload browser and service diagnostics only when the assembled gate fails.
 - Generate or validate UUID request IDs at the API boundary, echo the effective value, and reuse it as a new durable job's correlation ID; keep replayed jobs tied to their original correlation evidence.
 - Inject W3C trace context into a reserved durable-job payload member only after hashing the financial request, so tracing cannot alter idempotency. Continue that context in a Celery consumer span and export through optional OTLP or local structured span events.
@@ -183,6 +188,21 @@ npm run test:e2e
 ```
 
 ## Test and coverage results
+
+### Day 20 verification
+
+- Backend: 216 tests passed, with 11 live integration tests passing separately
+  against PostgreSQL, Redis, and Celery. Ruff, mypy, and offline Alembic
+  migration rendering passed. Frontend ESLint, TypeScript, 23 component tests,
+  and the Vite production build passed.
+- Four Playwright journeys passed on a fresh seeded Compose stack, including
+  the portfolio walkthrough and all three roles. The suite exceeded the shared
+  client rate-limit budget on its first full run. The isolated CI stack sets
+  600 API requests and 30 login-route requests per window. Application defaults
+  remain 120 and 10, respectively.
+- Five Mermaid diagrams rendered locally, including the four portfolio diagrams.
+  Validated the portfolio's Markdown links, screenshots, staged whitespace,
+  and credential patterns.
 
 ### Day 19 verification
 
@@ -450,20 +470,21 @@ explicitly to keep the Python version aligned with the backend image.
 
 ## Blockers
 
-No blocker for Day 19 preparation. Hosted verification requires an authorized
+No blocker for Day 20. Hosted verification requires an authorized
 GCP project, credentials, a private VPC, managed dependency instances, an
 approved HTTPS access path, and hosted test identities. No cloud resources
 were created or changed.
 
 ## Notion synchronization
 
-Day 18 and 19 Notion handoffs are pending user approval under the project
-working agreement.
+Notion reflected the Day 19 handoff at the start of Day 20. The Day 20
+summary is available to add with approval under the project working agreement.
 
 ## Next day's objective
 
-Day 20 packages diagrams, verified performance and test evidence, safe demo
-materials, a short demo script, and truthful portfolio resume bullets.
+Day 21 verifies a clean clone, reruns the complete release and demonstration
+checks, records the retrospective and the next three improvements, and creates
+the local `v1.0.0` tag.
 
 ## Latest commit hash
 

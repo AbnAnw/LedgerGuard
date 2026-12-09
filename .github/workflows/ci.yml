@@ -100,6 +100,10 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - name: Start isolated application stack
+        env:
+          # All browser contexts share one client IP on the CI runner.
+          RATE_LIMIT_REQUESTS_PER_WINDOW: "600"
+          RATE_LIMIT_LOGIN_REQUESTS_PER_WINDOW: "30"
         run: docker compose up -d --build --wait
       - name: Verify production images and migration job
         run: bash infra/cloud-run/smoke.sh

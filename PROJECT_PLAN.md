@@ -31,7 +31,7 @@ Only one roadmap day advances per user command of `Next`. Day statuses are updat
 | Day 17 | Performance and resilience | **Complete** |
 | Day 18 | Evidence-grounded AI explanation | **Complete** |
 | Day 19 | Deployment preparation | **Complete** |
-| Day 20 | Portfolio package | **Not started** |
+| Day 20 | Portfolio package | **Complete** |
 | Day 21 | Release and retrospective | **Not started** |
 
 ## Detailed plan
@@ -254,7 +254,7 @@ candidate builder whose output is checked against the exhaustive reference algor
 
 ### Day 20 — Portfolio package
 
-**Status: Not started**
+**Status: Complete**
 
 - Create architecture, sequence, deployment, and data-flow diagrams aligned with implementation.
 - Document threat model, test strategy, observability, measured performance, limitations, and trade-offs.
